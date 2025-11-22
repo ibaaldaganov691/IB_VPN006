@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Интернет-магазин электроники</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-laptop"></i> TechStore</h1>
+                </div>
+                
+                <nav class="nav">
+                    <a href="#home" class="nav-link">Главная</a>
+                    <a href="#products" class="nav-link">Товары</a>
+                    <a href="#about" class="nav-link">О нас</a>
+                    <a href="#contact" class="nav-link">Контакты</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <button class="icon-btn" id="wishlistBtn">
+                            <i class="far fa-heart"></i>
+                            <span class="badge" id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="icon-btn" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cartCount">0</span>
+                        </button>
+                        
+                        <button class="icon-btn" id="userBtn">
+                            <i class="far fa-user"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Новейшие гаджеты по лучшим ценам</h2>
+                <p>Откройте для себя мир технологий с нашими эксклюзивными предложениями</p>
+                <button class="btn btn-primary" onclick="scrollToProducts()">Начать покупки</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+        <div class="container">
+            <h3>Популярные категории</h3>
+            <div class="categories-grid">
+                <div class="category-card" data-category="laptops">
+                    <i class="fas fa-laptop"></i>
+                    <span>Ноутбуки</span>
+                    <h3>yjjjj</h3>
+                </div>
+                <div class="category-card" data-category="smartphones">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Смартфоны</span>
+                </div>
+                <div class="category-card" data-category="tablets">
+                    <i class="fas fa-tablet-alt"></i>
+                    <span>Планшеты</span>
+                </div>
+                <div class="category-card" data-category="accessories">
+                    <i class="fas fa-headphones"></i>
+                    <span>Аксессуары</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h3>Наши товары</h3>
+                <div class="filter-controls">
+                    <select id="categoryFilter">
+                        <option value="all">Все категории</option>
+                        <option value="laptops">Ноутбуки</option>
+                        <option value="smartphones">Смартфоны</option>
+                        <option value="tablets">Планшеты</option>
+                        <option value="accessories">Аксессуары</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="name">По названию</option>
+                        <option value="price-low">Сначала дешевые</option>
+                        <option value="price-high">Сначала дорогие</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-btn" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> руб.</strong>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3>Избранное</h3>
+            <button class="close-btn" id="closeWishlist">&times;</button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems">
+            <!-- Wishlist items will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Лучший выбор электроники и гаджетов</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Email: ibaaldaganov691@gmail.com</p>
+                    <p>Телефон: +7 (962) 641-36-36</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
